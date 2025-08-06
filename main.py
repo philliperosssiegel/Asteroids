@@ -11,6 +11,12 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     game_clock = pygame.time.Clock()
     dt = 0 #initial delta time
+    
+    # Create groups to manage various objects 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
 
     while True:
@@ -18,8 +24,15 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        player.update(dt)
-        player.draw(screen) # draw a player polygon (triangle, with a circle hitbox) 
+        # player.update(dt)
+
+        for instance in updatable:
+            instance.update(dt)
+        
+        for instance in drawable:
+            instance.draw(screen)
+
+        # player.draw(screen) # draw a player polygon (triangle, with a circle hitbox) 
         pygame.display.flip()
 
         dt = game_clock.tick(60) / 1000 #lock fps to 60 and update the delta time
