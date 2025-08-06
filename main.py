@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+import sys
 
 def main():
     print("Starting Asteroids!")
@@ -36,6 +37,11 @@ def main():
         for instance in updatable:
             instance.update(dt)
         
+        for instance in asteroids:
+            if instance.check_collision(player):
+                print("Game over!")
+                sys.exit()
+
         for instance in drawable:
             instance.draw(screen)
 
