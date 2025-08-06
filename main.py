@@ -18,6 +18,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        player.update(dt)
         player.draw(screen) # draw a player polygon (triangle, with a circle hitbox) 
         pygame.display.flip()
 
